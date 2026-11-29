@@ -1,0 +1,32 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management System</title>
+
+    <link rel="stylesheet" href="{% static 'students/style.css' %}">
+</head>
+
+<body>
+
+    {% include "students/navbar.html" %}
+
+    <div class="container">
+        {% if messages %}
+            {% for message in messages %}
+                <p class="success-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+
+    
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+    {% include "students/footer.html" %}
+
+</body>
+</html>
