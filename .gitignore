@@ -17,3 +17,6 @@ db.sqlite3
 
 # macOS
 .DS_Store
+
+# Collected static files
+staticfiles/
