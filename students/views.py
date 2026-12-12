@@ -9,6 +9,9 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.db.models import Avg, Max
 import csv
 from django.http import HttpResponse
+from django.db import connection
+from django.http import JsonResponse
+from django.contrib.admin.views.decorators import staff_member_required
 
 @login_required
 def home(request):
@@ -265,4 +268,12 @@ def export_students_csv(request):
         ])
 
     return response
+
+
+@login_required
+def database_status(request):
+    return JsonResponse({
+        "database_engine": connection.vendor,
+        "database_connected": connection.is_usable(),
+    })
 
