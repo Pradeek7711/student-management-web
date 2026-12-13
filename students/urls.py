@@ -11,7 +11,7 @@ urlpatterns = [
     path("register/", views.register_view, name="register"),
     path("dashboard/", views.dashboard, name="dashboard"),
     path("export-csv/", views.export_students_csv, name="export_students_csv"),
-    path("database-status/", views.database_status, name="database_status"),
+    
 
 
 
